@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#477B61" />
+  <title>مشروعي | من بيتك إلى كل اليمن</title>
+  <link rel="manifest" href="manifest.json?v=93.61.0" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="apple-touch-icon" href="./assets/logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=93.61.0" />
+  <link rel="preload" href="./fonts/iPhone-BoHasssoN.otf" as="font" type="font/otf" crossorigin>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/logo.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/logo.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/logo.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./assets/logo.png" />
+  <meta name="apple-mobile-web-app-title" content="مشروعي" />
+  <meta name="application-name" content="مشروعي" />
+</head>
+<body>
+  <!-- شرائح البداية الترحيبية المتحركة قبل الدخول -->
+  <section id="welcomeOnboardingScreen" class="welcome-onboarding-screen hidden">
+    <div class="welcome-onboarding-stage">
+      <div class="welcome-onboarding-card">
+        <div class="welcome-top-bar">
+          <span class="welcome-tag">تطبيق مشروعي</span>
+          <button type="button" class="welcome-skip-btn" onclick="finishWelcomeOnboarding()">تخطي ←</button>
+        </div>
+
+        <div class="welcome-slides-viewport" id="welcomeSlidesViewport">
+          <!-- الشريحة 1: عن المتجر -->
+          <div class="welcome-slide active" data-slide="0">
+            <div class="welcome-text-top">
+              <h2>عن المتجر</h2>
+              <div class="welcome-subtitle">مساحة متكاملة للمشاريع والأسر المنتجة</div>
+              <p>أنشئ متجرك الخاص، أضف شعارك ووصفك ورسوم التوصيل، وانشر منتجاتك لتظهر لجميع العملاء بمزامنة فورية.</p>
+            </div>
+            <div class="welcome-orbit-stage">
+              <div class="welcome-orbit-ring">
+
+                <span class="welcome-float-badge b1 welcome-img-badge"><img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" loading="eager" onerror="this.onerror=null;this.src='./assets/icon-192.png';" /></span>
+                <span class="welcome-float-badge b2 welcome-img-badge"><img src="https://i.postimg.cc/BZTSgb3f/In-Shot-20261129-052952625.jpg" alt="السلة" loading="eager" onerror="this.onerror=null;this.src='./assets/icon-192.png';" /></span>
+                <span class="welcome-float-badge b3 welcome-img-badge"><img src="https://i.postimg.cc/DwMnZbrC/In-Shot-20261129-053043524.jpg" alt="الشاحنة" loading="eager" onerror="this.onerror=null;this.src='./assets/icon-192.png';" /></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-card-footer-row">
+          <button type="button" class="btn btn-primary welcome-start-now-btn" id="welcomeNextBtn" onclick="nextWelcomeSlide()">ابدأ الآن</button>
+        </div>
+      </div>
+
+      <p class="welcome-outside-credit">تطوير سحر فهد</p>
+    </div>
+  </section>
+
+  <!-- شاشة تسجيل الدخول الإجبارية عند فتح التطبيق -->
+  <section id="loginGateScreen" class="login-gate-screen v86-login-gate">
+    <div class="login-card v86-modern-login-card">
+      <!-- ترويسة علوية بتصميم بطاقة عصرية منحنية + شارة ترحيب + الشعار -->
+      <div class="v86-login-banner">
+        <div class="v86-banner-glow-1"></div>
+        <div class="v86-banner-glow-2"></div>
+        <div class="v86-top-pill">منصة التجارة المحلية • اليمن</div>
+
+        <h2>مشروعي</h2>
+        <p>تسوق • ادعم • ونجّح</p>
+      </div>
+
+      <!-- شريط تبديل الواجهات بتصميم كبسولة مقسمة أنيقة (Segmented Pill Tabs) -->
+      <div class="v86-role-wrap">
+        <div class="v86-role-label">اختر نوع الدخول</div>
+        <div class="role-selector-grid v86-role-pills">
+          <button type="button" class="role-choice v86-pill active" id="roleChoiceCustomer" onclick="selectLoginRole('customer')">
+            <span class="v86-pill-ic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.6 4.2-5 7-5s5.5 1.4 7 5"/></svg>
+            </span>
+            <strong>العميل</strong>
+            <small>دخول سريع</small>
+          </button>
+          <button type="button" class="role-choice v86-pill" id="roleChoiceSeller" onclick="selectLoginRole('seller')">
+            <span class="v86-pill-ic v86-pill-img">
+              <img src="https://i.postimg.cc/Gm2bdjy1/In-Shot-20261129-053023103.jpg" alt="المتجر" onerror="this.onerror=null;this.src='./assets/icon-192.png';" />
+            </span>
+            <strong>صاحب مشروع</strong>
+            <small>حساب متجر</small>
+          </button>
+          <button type="button" class="role-choice v86-pill" id="roleChoiceAdmin" onclick="selectLoginRole('admin')">
+            <span class="v86-pill-ic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>
+            </span>
+            <strong>الإدارة</strong>
+            <small>لوحة التحكم</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- نموذج العميل: الاسم فقط -->
+      <div id="loginFormCustomer" class="login-form-box v86-form-panel">
+        <div class="v86-panel-head">
+          <h3>دخول العميل السريع</h3>
+          <span>أدخل اسمك وابدأ التصفح والطلب مباشرة</span>
+        </div>
+        <div class="form-group v86-field">
+          <label for="custLoginName">الاسم</label>
+          <input id="custLoginName" class="form-control v86-input" placeholder="اكتب اسمك هنا..." onkeydown="if(event.key==='Enter'){event.preventDefault();submitCustomerLogin();}" />
+        </div>
+        <button type="button" class="btn btn-primary v86-submit-btn" onclick="submitCustomerLogin()">
+          <span>دخول التطبيق الآن</span>
+          <span class="v86-btn-arrow">←</span>
+        </button>
+      </div>
+
+      <!-- نموذج صاحب المشروع -->
+      <div id="loginFormSeller" class="login-form-box v86-form-panel hidden">
+        <div class="v86-panel-head">
+          <h3>بوابة أصحاب المشاريع</h3>
+          <span>أدر متجرك ومنتجاتك وطلباتك في مكان واحد</span>
+        </div>
+        <div class="form-group v86-field">
+          <label for="sellerLoginName">اسم صاحب المشروع / المشروع</label>
+          <input id="sellerLoginName" class="form-control v86-input" placeholder="مثال: ركن الحرف والضيافة" />
+        </div>
+        <div class="form-group v86-field">
+          <label for="sellerLoginUser">اسم المستخدم (اليوزر)</label>
+          <input id="sellerLoginUser" class="form-control v86-input" placeholder="@my_store_user" />
+        </div>
+        <div class="form-group v86-field">
+          <label for="sellerLoginRecovery">كلمة مرور الاسترجاع</label>
+          <input id="sellerLoginRecovery" class="form-control v86-input" placeholder="كلمة سرية لاسترجاع الحساب" />
+        </div>
+        <div class="form-group v86-field">
+          <label for="sellerLoginPhone">رقم الهاتف / الجوال</label>
+          <input id="sellerLoginPhone" type="tel" class="form-control v86-input" placeholder="مثال: 770000000" />
+        </div>
+        <div class="form-group v86-field">
+          <label for="sellerLoginCategory">التصنيف الرئيسي</label>
+          <select id="sellerLoginCategory" class="form-control v86-input">
+            <option value="food">المأكولات والحلويات</option>
+            <option value="handmade">الأعمال اليدوية</option>
+            <option value="perfume">العطور والبخور</option>
+            <option value="fashion">الملابس</option>
+            <option value="beauty">العناية</option>
+            <option value="gifts">الهدايا والتوزيعات</option>
+            <option value="other">أخرى</option>
+          </select>
+        </div>
+        <div class="v86-dual-actions">
+          <button type="button" class="btn btn-primary v86-submit-btn" onclick="submitSellerLogin()">دخول المتجر ←</button>
+          <button type="button" class="btn btn-outline v86-secondary-btn" onclick="openSellerRecoveryModal()">استرجاع الحساب</button>
+        </div>
+      </div>
+
+      <!-- نموذج الإدارة -->
+      <div id="loginFormAdmin" class="login-form-box v86-form-panel hidden">
+        <div class="v86-panel-head">
+          <h3>بوابة الإدارة</h3>
+          <span>تسجيل دخول المشرفين لإدارة المنصة</span>
+        </div>
+        <div class="form-group v86-field">
+          <label>اسم المدير / المسؤول</label>
+          <input id="adminLoginName" class="form-control v86-input" placeholder="اسم الإدارة" />
+        </div>
+        <div class="form-group v86-field">
+          <div class="v86-pass-row">
+            <label style="margin-bottom:0;">كلمة مرور لوحة الإدارة</label>
+            <button type="button" class="section-link v86-show-pass" id="toggleAdminPassBtn" onclick="toggleAdminLoginPassVisibility()">إظهار كلمة المرور</button>
+          </div>
+          <input id="adminLoginPass" type="password" class="form-control v86-input" autocomplete="off" placeholder="أدخل كلمة مرور لوحة الإدارة" onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminLogin();}" />
+        </div>
+        <button type="button" class="btn btn-primary v86-submit-btn" onclick="submitAdminLogin()">
+          <span>دخول لوحة الإدارة</span>
+          <span class="v86-btn-arrow">←</span>
+        </button>
+      </div>
+
+      <div class="v86-footer-credit">تطوير سحر فهد</div>
+    </div>
+  </section>
+
+  <!-- التطبيق الرئيسي بعد تسجيل الدخول -->
+  <div id="app" class="hidden">
+    <header class="app-header">
+      <div class="header-top">
+        <span id="activeSessionBadge" style="display:none;"></span>
+
+      </div>
+    </header>
+
+    <main id="mainContent" class="main-content"></main>
+
+    <footer class="app-footer">
+      <p>منصة مشروعي الوطنية لدعم المشاريع المنزلية والأسر المنتجة في اليمن</p>
+      <p class="dev-credit">تطوير سحر فهد</p>
+    </footer>
+
+        <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-nav="home" onclick="navigateTo('home')">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+        </span>
+        <small>الرئيسية</small>
+      </button>
+      <button type="button" class="nav-item" data-nav="categories" onclick="navigateTo('categories')">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+        </span>
+        <small>التصنيفات</small>
+      </button>
+      <button type="button" class="nav-item" data-nav="stores" onclick="navigateTo('stores')">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5-4.5A1.5 1.5 0 0 0 18.1 3.5H5.9A1.5 1.5 0 0 0 4.5 4.5L3 9Z"/><path d="M4 9v10.5a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M9.5 21v-6h5v6"/></svg>
+        </span>
+        <small>المتاجر</small>
+      </button>
+      <button type="button" class="nav-item" data-nav="chats" onclick="MashrooiChat.openInbox()">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <small>الدردشات</small>
+      </button>
+      <button type="button" class="nav-item" data-nav="account" onclick="navigateTo('account')">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <small>حسابي</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modals -->
+  <div id="modalOverlay" class="modal-overlay hidden" onclick="closeAllModals(event)">
+    <div id="productModal" class="modal-card hidden"></div>
+    <div id="storeModal" class="modal-card hidden"></div>
+    <div id="storeRegModal" class="modal-card hidden"></div>
+    <div id="recoveryModal" class="modal-card hidden"></div>
+    <div id="notificationsModal" class="modal-card hidden"></div>
+    <div id="pwaModal" class="modal-card hidden"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js?v=93.61.0"></script>
+
+  <!-- نافذة قائمة الدردشات (صفحة كاملة بنمط إنستقرام المباشر) -->
+  <div id="mashrooiChatInboxModal" class="mchat-modal ig-dm-fullscreen-modal" style="display:none;" dir="rtl">
+    <div class="mchat-box ig-dm-shell ig-dm-full-shell">
+      <div class="ig-dm-topbar">
+        <div class="ig-dm-top-right">
+          <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.closeInbox()" title="رجوع">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <div class="ig-dm-account-block">
+            <div id="mashrooiChatInboxHandle" class="ig-dm-account-title">@user</div>
+            <div id="mashrooiChatInboxDisplayName" class="ig-dm-account-sub">المحادثات</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.openBlockedModal()" title="قائمة المحظورين">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </button>
+          <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.openStorePicker()" title="رسالة جديدة">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ig-dm-search-wrap">
+        <div class="ig-dm-search-box">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="mashrooiChatInboxSearch" type="text" placeholder="بحث باليوزر أو الاسم أو الرسائل..." oninput="MashrooiChat.filterInbox(this.value)" />
+        </div>
+      </div>
+
+      <div id="mashrooiChatActiveTray" class="ig-dm-active-tray"></div>
+
+      <div class="ig-dm-section-row">
+        <span class="ig-dm-section-label">الرسائل</span>
+        <button type="button" class="ig-dm-new-link" onclick="MashrooiChat.openStorePicker()">+ محادثة جديدة</button>
+      </div>
+
+      <div id="mashrooiChatInboxList" class="mchat-inbox-list ig-dm-thread-list">
+        <div class="mchat-empty">جاري تحميل المحادثات...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة اختيار متجر لبدء محادثة (صفحة كاملة) -->
+  <div id="mashrooiChatPickerModal" class="mchat-modal ig-dm-fullscreen-modal" style="display:none;" dir="rtl">
+    <div class="mchat-box ig-dm-shell ig-dm-full-shell">
+      <div class="ig-dm-topbar">
+        <div class="ig-dm-top-right">
+          <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.closeStorePicker(); MashrooiChat.openInbox();" title="رجوع">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <div class="ig-dm-account-block">
+            <div class="ig-dm-account-title">رسالة جديدة</div>
+            <div class="ig-dm-account-sub">اختر متجراً لبدء المحادثة</div>
+          </div>
+        </div>
+        <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.closeStorePicker()" title="إغلاق">✕</button>
+      </div>
+      <div class="ig-dm-search-wrap">
+        <div class="ig-dm-search-box">
+          <span style="font-size:12px;font-weight:800;color:var(--text-muted);">إلى:</span>
+          <input id="mashrooiChatStoreSearch" type="text" placeholder="ابحث باليوزر أو اسم المتجر أو المحافظة..." oninput="MashrooiChat.filterStorePicker(this.value)" />
+        </div>
+      </div>
+      <div class="ig-dm-section-row">
+        <span class="ig-dm-section-label">مقترح للمراسلة</span>
+      </div>
+      <div id="mashrooiChatPickerList" class="mchat-inbox-list ig-dm-thread-list"></div>
+    </div>
+  </div>
+
+  <!-- نافذة المحادثة المباشرة (صفحة كاملة بنمط إنستقرام) -->
+  <div id="mashrooiChatRoomModal" class="mchat-modal ig-dm-fullscreen-modal" style="display:none;" dir="rtl">
+    <div class="mchat-box mchat-room-box ig-dm-shell ig-dm-full-shell">
+      <div class="ig-dm-room-header">
+        <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.backToInbox()" title="رجوع">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div id="mashrooiChatPeerAvatar" class="ig-dm-room-avatar"  ></div>
+        <div class="mchat-peer-info"  style="cursor:pointer;">
+          <div id="mashrooiChatPeerName" class="mchat-title">المحادثة</div>
+          <div id="mashrooiChatPeerHandleLine" class="ig-dm-peer-handle">@user</div>
+          <div id="mashrooiChatPeerStatus" class="mchat-status">جاري التحقق...</div>
+        </div>
+        <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.closeRoom()" title="إغلاق">✕</button>
+      </div>
+
+      <div id="mashrooiChatMessages" class="mchat-messages ig-dm-messages"></div>
+
+      <div id="mashrooiChatBlockBanner" class="ig-dm-block-banner" style="display:none;">
+        <span>هذا الحساب محظور ولا يمكن تبادل الرسائل معه.</span>
+        <button type="button" class="ig-dm-unblock-inline-btn" onclick="MashrooiChat.unblockCurrentPeer()">إلغاء الحظر</button>
+      </div>
+
+      <form id="mashrooiChatForm" class="mchat-input-bar ig-dm-composer" onsubmit="MashrooiChat.sendMessage(event)">
+        <div class="ig-dm-pill-input">
+          <input
+            id="mashrooiChatInput"
+            type="text"
+            placeholder="مراسلة..."
+            autocomplete="off"
+            required
+          />
+          <button id="mashrooiChatSendBtn" type="submit" class="ig-dm-send-btn">إرسال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إدارة المحظورين -->
+  <div id="mashrooiChatBlockedModal" class="mchat-modal ig-dm-fullscreen-modal" style="display:none;" dir="rtl">
+    <div class="mchat-box ig-dm-shell ig-dm-full-shell">
+      <div class="ig-dm-topbar">
+        <div class="ig-dm-top-right">
+          <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.closeBlockedModal()" title="رجوع">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <div class="ig-dm-account-block">
+            <div class="ig-dm-account-title">الحسابات المحظورة</div>
+            <div class="ig-dm-account-sub">إدارة الحظر وإلغاء الحظر</div>
+          </div>
+        </div>
+        <button type="button" class="ig-dm-icon-btn" onclick="MashrooiChat.closeBlockedModal()" title="إغلاق">✕</button>
+      </div>
+      <div id="mashrooiChatBlockedList" class="mchat-inbox-list ig-dm-thread-list"></div>
+    </div>
+  </div>
+
+</body>
+</html>
